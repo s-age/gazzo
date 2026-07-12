@@ -1,0 +1,16 @@
+.build/
+.swiftpm/
+
+# stable-diffusion.cpp vendor checkout + its CMake build products
+# (recreated by scripts/build-sdcpp.sh; only the script and the SPM
+# wrapper are committed)
+vendor/
+.build-sdcpp/
+.DS_Store
+.vscode/
+
+# Local working notes — never committed (same policy as ConcentricArch)
+.claude/
+CLAUDE.md
+knowledge/
+.mcp.json

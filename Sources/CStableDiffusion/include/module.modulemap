@@ -1,0 +1,8 @@
+// CStableDiffusion — the raw C API of the vendored stable-diffusion.cpp.
+// The real header lives in the (gitignored) vendor checkout produced by
+// scripts/build-sdcpp.sh; the shim header below reaches it by relative path,
+// so this wrapper stays valid across re-clones without copying headers.
+module CStableDiffusion {
+    header "CStableDiffusion.h"
+    export *
+}
