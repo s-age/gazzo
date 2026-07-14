@@ -33,8 +33,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/s-age/swift-kernelee.git",
       "state" : {
-        "revision" : "980a17d2153e17aad475b8048ec4cdb2790d7d3a",
-        "version" : "0.1.0"
+        "revision" : "3a4ab2b8d58c1265fccc6dc84f753600d618ed17",
+        "version" : "0.1.1"
       }
     },
     {
