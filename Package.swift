@@ -90,7 +90,12 @@ let package = Package(
             dependencies: [
                 .product(name: "Kernel", package: "swift-kernelee"),
                 .product(name: "KernelDebugUI", package: "swift-kernelee"),
-                .product(name: "KernelDebugUISyntaxTools", package: "swift-kernelee"),
+                // The pure, swift-syntax-free index model — decodes
+                // `.claude/introspect/index.json` for the wiring graph's
+                // impl-jump resolver (makeIndexBackedImplResolver). Replaces the
+                // KernelDebugUISyntaxTools link, which dragged swift-syntax (and
+                // its outsized DWARF) into the debugged app binary.
+                .product(name: "KernelIntrospect", package: "swift-kernelee"),
                 "Contract", "Infrastructure", "Compute", "Circuit", "Driver", "Presentation",
             ],
             path: "Sources/App"

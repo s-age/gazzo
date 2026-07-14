@@ -104,6 +104,26 @@ live message trace, buffer snapshots, time-travel) and the **wiring graph**
 `kernel-introspect` MCP server so coding agents can query the app's real
 wiring instead of grepping.
 
+## Developing against swift-kernelee
+
+When working on changes to [swift-kernelee](https://github.com/s-age/swift-kernelee) (the kernel framework), use the local package override:
+
+```sh
+swift package edit swift-kernelee --path ../swift-kernelee
+swift build
+# ... make edits to swift-kernelee ...
+swift build    # picks up changes from ../swift-kernelee
+```
+
+When you're done, restore the remote git dependency:
+
+```sh
+swift package unedit swift-kernelee
+swift build
+```
+
+**Important:** After upmerging swift-kernelee changes, if you open the project in Xcode, you must tell Xcode to trust the local swift-kernelee package. Xcode may show a security dialog or require explicit trust via the source editor's Package Dependencies inspector — confirm the trust so Xcode's build system uses the updated code.
+
 ## Build & run
 
 Requires macOS 15+, Swift 6, and the `claude` CLI on your `PATH`.

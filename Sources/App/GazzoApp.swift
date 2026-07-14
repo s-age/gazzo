@@ -8,10 +8,14 @@ import Driver
 import Presentation
 #if DEBUG
 // The kernel's dev tooling: monitor + wiring graph (KernelDebugUI, Kernel-only
-// dependency) and the swift-syntax-backed impl-location resolver, deliberately
-// a separate target so tooling consumers who skip impl jumps skip swift-syntax.
+// dependency). The impl-location resolver is NOT the in-process swift-syntax
+// one (`KernelDebugUISyntaxTools`) — that target statically links swift-syntax,
+// whose DWARF ballooned lldb-rpc-server in the debugged binary. Instead the
+// graph reads impl sites from the pre-generated architecture index
+// (`makeIndexBackedImplResolver`, backed by `gazzo-introspect`'s out-of-process
+// scan), so the app links no swift-syntax. `KernelIntrospect` (the pure,
+// swift-syntax-free index model) is what decodes that index.
 import KernelDebugUI
-import KernelDebugUISyntaxTools
 #endif
 
 /// Promotes the process to a foreground GUI app at launch, and — arch-app's
@@ -283,12 +287,14 @@ struct GazzoApp: App {
                     // derived shape — already in the kernel's canonical carrier
                     // (`[PipeDescriptor]`), so no mapping. The conventions
                     // bundle: style defaults match this repo's layers; the
-                    // impl-jump resolver comes from the SyntaxTools target
-                    // (default `ImplSourceConventions` = this repo's layout).
+                    // impl-jump resolver reads sites from the pre-generated
+                    // `.claude/introspect/index.json` (see
+                    // `makeIndexBackedImplResolver`) rather than parsing
+                    // swift-syntax in-process — no swift-syntax link in the app.
                     WiringGraphWindow.toggle(
                         pipelines: circuitWiringIntrospection(),
                         configuration: WiringGraphConfiguration(
-                            resolveImplLocation: makeImplLocationResolver()
+                            resolveImplLocation: makeIndexBackedImplResolver()
                         )
                     )
                 }
