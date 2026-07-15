@@ -35,7 +35,7 @@ let package = Package(
         // tooling (KernelDebugUI / KernelDebugUISyntaxTools).
         // To develop against the local checkout instead of the tag:
         //   swift package edit swift-kernelee --path ../swift-kernelee   (undo: unedit)
-        .package(url: "https://github.com/s-age/swift-kernelee.git", from: "0.1.0"),
+        .package(url: "https://github.com/s-age/swift-kernelee.git", from: "0.2.0"),
         // The official MCP swift-sdk (Server + StdioTransport) for the
         // GazzoMCP executable.
         .package(url: "https://github.com/modelcontextprotocol/swift-sdk.git", from: "0.7.0"),
